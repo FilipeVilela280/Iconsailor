@@ -17,8 +17,10 @@ const MOV = {
   maxCampo: 120,     // zoom mínimo
   passo: 1300,       // duração do "andar" até à divisão seguinte
   distancia: 0.6,    // quanto a câmara anda dentro da imagem (0 = nada · 0.85 = muito)
-  virar: 0.35,       // quanto a câmara se vira para onde vai durante o passo (0 = nada · 1 = de frente)
-  alinhar: true,     // true = ao chegar, a câmara fica virada para o "inicio" da divisão (data/tour360.js)
+  virar: 1,          // quanto a câmara se vira para onde vai durante o passo (0 = nada · 1 = de frente)
+  alinhar: false,    // false = ao chegar, a câmara continua virada para onde se andou (como numa visita real)
+                     // true  = ao chegar, a câmara vira-se para o "inicio" da divisão (data/tour360.js)
+  olhar: -4,         // inclinação da câmara ao chegar (graus; 0 = horizonte, negativo = um pouco para baixo)
   parado: 4000,      // tempo parado até começar a rodar sozinho
   velocidade: -2.2,  // velocidade da rotação automática (graus/segundo; negativo = para a esquerda)
 };
@@ -216,7 +218,7 @@ function createViewer(THREE, box, inicial, { onScene, onError, onMove }) {
     const T = new THREE.Vector3(wx, 0, wz).multiplyScalar(R * MOV.distancia);
     const yaw0 = st.yaw, pitch0 = st.pitch;
     const yaw1 = yaw0 + angDiff(yaw0, walkYaw) * MOV.virar;          // a câmara vira um pouco para onde vai
-    const pitch1 = MOV.alinhar ? (dest.inicio?.pitch ?? pitch0) : pitch0;
+    const pitch1 = MOV.alinhar ? (dest.inicio?.pitch ?? pitch0) : MOV.olhar;
     // roda a nova imagem para que, ao chegar, a vista seja o "inicio" da divisão
     const off = MOV.alinhar ? (dest.inicio?.yaw ?? 0) - yaw1 : 0;
     const next = makeMesh(tex);
