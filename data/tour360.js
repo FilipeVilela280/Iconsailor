@@ -135,25 +135,27 @@ export const DIVISOES = [
       { para: 'p2-casa-de-banho-2', yaw: 142, pitch: -8 },
     ],
   },
-  {
-    id: 'p2-armario-quarto',
-    nome: 'Quarto · roupeiro',
-    piso: 'piso2',
-    imagem: '/img/tour360/p2-armario-quarto.jpg',
-    planta: { x: 22, y: 36 },
-    inicio: { yaw: 30, pitch: -3 },
-    ligacoes: [
-      { para: 'p2-corredor-quartos', yaw: 176, pitch: -8 },
-      { para: 'p2-casa-de-banho-2', yaw: -164, pitch: -8 },
-      { para: 'p2-quarto', yaw: 90, pitch: -8 },
-    ],
-  },
+
   {
     id: 'p2-quarto',
     nome: 'Quarto · piso 2',
     piso: 'piso2',
     imagem: '/img/tour360/p2-quarto.jpg',
     planta: { x: 38, y: 33 },
+    inicio: { yaw: 0, pitch: -5 },
+    // imagem nova (02/12): setas aproximadas, confirme com ?editar=1
+    ligacoes: [
+      { para: 'p2-armario-quarto', yaw: -138, pitch: -8 },
+      { para: 'terraco-2', yaw: 92, pitch: -6 },
+    ],
+  },
+  {
+    // Quarto da esquerda (02/12): usa a imagem que estava no "Quarto · piso 2"
+    id: 'p2-quarto-2',
+    nome: 'Quarto 2 · piso 2',
+    piso: 'piso2',
+    imagem: '/img/tour360/p2-quarto-2.jpg',
+    planta: { x: 12, y: 37 },
     inicio: { yaw: 0, pitch: -5 },
     ligacoes: [
       { para: 'p2-armario-quarto', yaw: -144, pitch: -8 },
