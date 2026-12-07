@@ -19,7 +19,7 @@ const FEATURES = [
 export default function Projeto() {
   return (
     <main>
-      <Hero short video="cobertura-terraco" eyebrow="Projeto">
+      <Hero short video={['cobertura-terraco', 'fachada-esquina', 'fachada-passeio', 'fachada-varandas', 'cobertura-pergola', 'cobertura-lounge']} eyebrow="Projeto">
         <h1>Arquitetura <em>com maré.</em></h1>
       </Hero>
 

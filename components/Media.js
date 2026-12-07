@@ -1,11 +1,16 @@
 import Image from 'next/image';
 import { Play } from './Icons';
+import HeroVideo from './HeroVideo';
+import './HeroVideo.css';
 
-/** Hero com vídeo ou imagem de fundo */
+/** Hero com vídeo ou imagem de fundo.
+ *  video="nome" → um clipe em loop; video={['a','b','c']} → os clipes em sequência, com fade entre eles. */
 export function Hero({ video, image, eyebrow, short, children, bgPosition }) {
   return (
     <header className={`hero ${short ? 'short' : ''}`}>
-      {video ? (
+      {Array.isArray(video) ? (
+        <HeroVideo list={video} />
+      ) : video ? (
         <video className="bg" src={`/video/${video}.mp4`} poster={`/video/${video}.jpg`} autoPlay muted loop playsInline />
       ) : (
         <Image className="bg" src={image} alt="" fill priority sizes="100vw" style={{ objectFit: 'cover', objectPosition: bgPosition || 'center' }} />

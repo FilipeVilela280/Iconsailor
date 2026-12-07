@@ -14,7 +14,7 @@ const PATHS = [
 export default function Home() {
   return (
     <main>
-      <Hero video="drone-ria" eyebrow="Novo empreendimento · Gafanha da Nazaré">
+      <Hero video={['drone-ria', 'fachada-esquina', 'cobertura-terraco', 'momento-estar', 'fachada-varandas', 'cobertura-lounge', 'momento-luz']} eyebrow="Novo empreendimento · Gafanha da Nazaré">
         <h1>Entre a Ria <em>e o Mar.</em></h1>
         <p>Nove apartamentos exclusivos entre a Ria e o Oceano, com o Farol da Barra no horizonte. Onde o mar inspira o quotidiano.</p>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>

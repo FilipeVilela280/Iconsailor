@@ -1,0 +1,3 @@
+/* Vídeo do hero em sequência (components/HeroVideo.js): as duas camadas trocam com um fade */
+.hero video.bg.hv { opacity: 0; transition: opacity 1.1s ease }
+.hero video.bg.hv.on { opacity: 1 }

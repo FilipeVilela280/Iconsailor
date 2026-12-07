@@ -24,7 +24,7 @@ const FEELINGS = [
 export default function Apartamentos() {
   return (
     <main>
-      <Hero short image="/img/interiores/t4-sala.jpg" eyebrow="Apartamentos">
+      <Hero short video={['momento-sala', 'momento-jantar', 'momento-cozinha', 'momento-ilha', 'momento-quarto', 'momento-banho', 'momento-estar']} eyebrow="Apartamentos">
         <h1>Interiores <em>que respiram.</em></h1>
       </Hero>
 
