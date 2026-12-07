@@ -69,8 +69,15 @@ function createViewer(THREE, box, inicial, { onScene, onError, onMove }) {
   const movel = window.matchMedia?.('(pointer: coarse)').matches;
   const maxLado = Math.min(renderer.capabilities.maxTextureSize, movel ? 4096 : 8192);
 
+  // versão escolhida (ex.: 'Cozinha branca'); cada divisão com "versoes" mostra a que tiver este nome
+  let versao = null;
+  const imgOf = (id) => {
+    const d = byId[id];
+    const v = d?.versoes?.find((x) => x.nome === versao);
+    return v?.imagem || d?.versoes?.[0]?.imagem || d?.imagem;
+  };
   const st = {
-    id: null, mesh: null, yaw: 0, pitch: 0, hfov: MOV.campo,
+    id: null, url: null, fade: null, mesh: null, yaw: 0, pitch: 0, hfov: MOV.campo,
     vYaw: 0, vPitch: 0, auto: 0, busy: false, trans: null, hs: [],
     cam: new THREE.Vector3(), tgt: new THREE.Vector3(),
   };
@@ -78,9 +85,11 @@ function createViewer(THREE, box, inicial, { onScene, onError, onMove }) {
   // texturas (com cache; as divisões vizinhas são pré-carregadas)
   const texCache = {};
   const texLoader = new THREE.TextureLoader();
-  const loadTex = (id) => {
+  const loadTex = (id) => loadUrl(imgOf(id));
+  const loadUrl = (url) => {
+    const id = url;
     if (!texCache[id]) {
-      texCache[id] = texLoader.loadAsync(byId[id].imagem).then((t) => {
+      texCache[id] = texLoader.loadAsync(url).then((t) => {
         const img = t.image;
         if (img && img.width > maxLado) { // reduz imagens grandes demais para este aparelho
           const c = document.createElement('canvas');
@@ -99,7 +108,7 @@ function createViewer(THREE, box, inicial, { onScene, onError, onMove }) {
   };
   // liberta da memória as divisões que já não estão perto (imagens 8K ocupam muita memória)
   const prune = (id) => {
-    const keep = new Set([id, ...(byId[id].ligacoes || []).map((l) => l.para)]);
+    const keep = new Set([imgOf(id), ...(byId[id].versoes || []).map((x) => x.imagem), ...(byId[id].ligacoes || []).map((l) => imgOf(l.para))]);
     for (const k of Object.keys(texCache)) {
       if (keep.has(k)) continue;
       texCache[k].then((t) => t.dispose()).catch(() => {});
@@ -107,7 +116,10 @@ function createViewer(THREE, box, inicial, { onScene, onError, onMove }) {
     }
   };
   const preloadNeighbours = (id) => {
-    setTimeout(() => (byId[id].ligacoes || []).forEach((l) => byId[l.para] && loadTex(l.para).catch(() => {})), 300);
+    setTimeout(() => {
+      (byId[id].ligacoes || []).forEach((l) => byId[l.para] && loadTex(l.para).catch(() => {}));
+      (byId[id].versoes || []).forEach((x) => loadUrl(x.imagem).catch(() => {})); // troca de versão instantânea
+    }, 300);
   };
   const makeMesh = (tex) => {
     const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false }));
@@ -133,6 +145,7 @@ function createViewer(THREE, box, inicial, { onScene, onError, onMove }) {
 
   const show = (id, tex) => {
     st.id = id;
+    st.url = imgOf(id);
     st.mesh = makeMesh(tex);
     const d = byId[id];
     st.yaw = d.inicio?.yaw ?? 0;
@@ -206,7 +219,7 @@ function createViewer(THREE, box, inicial, { onScene, onError, onMove }) {
 
   // ------------------------- passagem entre divisões -------------------------
   const go = async (id, yaw, pitch) => {
-    if (st.busy || !byId[id] || id === st.id || !st.mesh) return false;
+    if (st.busy || st.fade || !byId[id] || id === st.id || !st.mesh) return false;
     st.busy = true;
     st.auto = 0; st.vYaw = st.vPitch = 0;
     let tex;
@@ -227,7 +240,7 @@ function createViewer(THREE, box, inicial, { onScene, onError, onMove }) {
     next.material.opacity = 0;
     next.renderOrder = 1;
     st.hs.forEach((h) => { h.el.style.opacity = '0'; h.el.style.pointerEvents = 'none'; });
-    st.trans = { t0: performance.now(), T, yaw0, yaw1, pitch0, pitch1, off, next, id };
+    st.trans = { t0: performance.now(), T, yaw0, yaw1, pitch0, pitch1, off, next, id, url: imgOf(id) };
     return true;
   };
   goRef = go;
@@ -244,6 +257,7 @@ function createViewer(THREE, box, inicial, { onScene, onError, onMove }) {
     st.yaw = tr.yaw1 + tr.off; // mesma vista, agora nas coordenadas da nova divisão
     st.pitch = tr.pitch1;
     st.id = tr.id;
+    st.url = tr.url;
     st.trans = null;
     st.busy = false;
     buildHotspots(tr.id);
@@ -260,6 +274,15 @@ function createViewer(THREE, box, inicial, { onScene, onError, onMove }) {
     const dt = Math.min(64, now - prev); prev = now;
     if (!st.mesh) return;
     const tr = st.trans;
+    const fd = st.fade;
+    if (fd) { // troca de versão: a nova imagem aparece por cima, sem mexer a câmara
+      const t = clamp((now - fd.t0) / 650, 0, 1);
+      fd.next.material.opacity = smooth(0, 1, t);
+      if (t >= 1) {
+        scene.remove(st.mesh); st.mesh.material.dispose();
+        fd.next.renderOrder = 0; st.mesh = fd.next; st.fade = null;
+      }
+    }
     if (tr) {
       const t = clamp((now - tr.t0) / MOV.passo, 0, 1);
       const e = ease(t);
@@ -307,6 +330,21 @@ function createViewer(THREE, box, inicial, { onScene, onError, onMove }) {
   return {
     go,
     getScene: () => st.id,
+    // muda a versão (ex.: acabamento da cozinha) da divisão atual e das seguintes
+    setVersao: async (nome) => {
+      versao = nome;
+      if (!st.mesh || st.trans || st.fade) return;
+      const url = imgOf(st.id);
+      if (url === st.url) return;
+      let tex;
+      try { tex = await loadUrl(url); } catch { onError(); return; }
+      if (st.trans || imgOf(st.id) !== url) return;
+      const next = makeMesh(tex);
+      next.material.opacity = 0;
+      next.renderOrder = 1;
+      st.url = url;
+      st.fade = { t0: performance.now(), next };
+    },
     getYaw: () => st.yaw,
     getPitch: () => st.pitch,
     getHfov: () => st.hfov,
@@ -356,6 +394,7 @@ export default function Tour360() {
   const [rodar, setRodar] = useState(true);
   const [erro, setErro] = useState(false);
   const [aviso, setAviso] = useState('');
+  const [versao, setVersao] = useState(null); // versão escolhida (divisões com "versoes" em data/tour360.js)
 
   const copiar = useCallback((txt) => {
     navigator.clipboard?.writeText(txt).catch(() => { });
@@ -450,6 +489,13 @@ export default function Tour360() {
     if (!document.fullscreenElement) el?.requestFullscreen?.(); else document.exitFullscreen?.();
   };
 
+  const escolherVersao = (nome) => {
+    setVersao(nome);
+    ultimoToque.current = Date.now();
+    viewer.current?.stopAutoRotate();
+    viewer.current?.setVersao(nome);
+  };
+
   const pisoAtual = PISOS.find((p) => p.id === piso) || PISOS[0];
   const divisoesPiso = DIVISOES.filter((d) => d.piso === pisoAtual.id);
   const d = byId[atual];
@@ -520,6 +566,30 @@ export default function Tour360() {
       </aside>
 
       <p className="t360-hint">Arraste para olhar à volta · clique nas setas para mudar de divisão</p>
+
+      {/* Versões da divisão (ex.: cozinha verde / cozinha branca) — amostras de cor */}
+      {d?.versoes?.length > 1 && (() => {
+        const ativa = d.versoes.some((y) => y.nome === versao) ? versao : d.versoes[0].nome;
+        return (
+          <div className="t360-versoes" role="radiogroup" aria-label={d.versoesTitulo || 'Acabamento'}>
+            <small>{d.versoesTitulo || 'Acabamento'}</small>
+            <div className="t360-swatches">
+              {d.versoes.map((x) => {
+                const on = ativa === x.nome;
+                return (
+                  <button
+                    key={x.nome} role="radio" aria-checked={on} title={x.nome}
+                    className={`t360-swatch ${on ? 'on' : ''}`} onClick={() => escolherVersao(x.nome)}
+                  >
+                    <i style={{ background: x.cor || '#ccc' }} />
+                    <span>{x.curto || x.nome}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Modo de edição */}
       {editar && (

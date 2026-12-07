@@ -1,16 +1,25 @@
-// Vídeo principal (YouTube) e clipes curtos em /public/video
-export const YOUTUBE_ID = '_SI53zSdae4';
+// Filme principal (ficheiro próprio em /public/video) e clipes curtos em /public/video
+export const FILM = { src: '/video/icon-sailor-filme.mp4', poster: '/video/icon-sailor-filme.jpg' };
 
 export const CLIPS = [
-  ['drone-farol', 'Drone · Farol da Barra'],
-  ['drone-ria', 'Drone · Ria de Aveiro'],
+  ['drone-ria', 'Vista aérea · Barra e Ria'],
   ['fachada-rua', 'Fachada principal'],
   ['fachada-esquina', 'A esquina'],
-  ['momento-luz', 'Luz da manhã'],
-  ['momento-cozinha', 'Cozinha e sala'],
-  ['momento-sala', 'Tarde em família'],
-  ['momento-varanda', 'Na varanda'],
-  ['momento-quarto', 'Quarto'],
+  ['fachada-passeio', 'Na rua'],
+  ['fachada-varandas', 'Varandas e floreiras'],
+  ['cobertura-terraco', 'Terraço da cobertura'],
+  ['cobertura-lounge', 'Lounge exterior'],
+  ['cobertura-pergola', 'Pérgola e solário'],
+  ['momento-sala', 'Sala de estar'],
+  ['momento-estar', 'Fim de tarde'],
+  ['momento-jantar', 'Sala de jantar'],
+  ['momento-cozinha', 'Cozinha'],
+  ['momento-ilha', 'Ilha da cozinha'],
+  ['momento-vinho', 'À mesa'],
+  ['momento-quarto', 'Suite'],
+  ['momento-calma', 'Detalhe'],
+  ['momento-luz', 'Luz do entardecer'],
+  ['momento-banho', 'Casa de banho'],
 ];
 
 // Pontos de interesse do mapa do catálogo. Tempos aproximados — confirmar.

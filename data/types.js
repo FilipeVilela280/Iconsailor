@@ -1,7 +1,7 @@
 // Modelos de planta do Icon Sailor (cada modelo pode repetir-se em vários pisos).
 // plans → /public/img/plantas · gal → /public/img/interiores ou /exterior
 
-const EXTERIOR = ['aerea-farol', 'aerea-ria', 'ext-tres-quartos', 'ext-esquina', 'ext-fachada', 'cobertura-piscina', 'cobertura-terraco', 'entrada-lobby'];
+const EXTERIOR = ['aerea-farol', 'aerea-ria', 'ext-tres-quartos', 'ext-esquina', 'ext-fachada', 'cobertura-piscina', 'cobertura-terraco', 'cobertura-lounge', 'cobertura-solario', 't4-fachada', 'entrada-lobby'];
 
 export const img = (n) => `/img/${EXTERIOR.includes(n) ? 'exterior' : 'interiores'}/${n}.jpg`;
 // Plantas renderizadas originais (/public/img/plantas). As versões verdes ficam em /plantas/estilo, já não são usadas.
@@ -31,7 +31,7 @@ export const TYPES = {
   T4: {
     name: 'T4 Duplex', units: 'H', plans: ['t4-duplex-piso2', 't4-duplex-piso1'], planNames: ['Piso 2 · Quartos', 'Piso 3 · Sala e terraço'], tour: 't4-sala',
     desc: 'Dois pisos, quatro quartos, terraço de 135 m² com piscina privativa.',
-    gal: ['t4-sala', 't4-jantar', 't4-cozinha', 't4-quarto', 'cobertura-piscina', 'cobertura-terraco'],
+    gal: ['t4-sala', 't4-jantar', 't4-cozinha', 't4-estar', 't4-sala-vista', 't4-sala-noite', 't4-quarto', 't4-quarto-2', 't4-wc', 'cobertura-piscina', 'cobertura-terraco', 'cobertura-lounge', 'cobertura-solario', 't4-fachada'],
   },
 };
 

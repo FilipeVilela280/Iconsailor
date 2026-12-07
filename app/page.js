@@ -14,7 +14,7 @@ const PATHS = [
 export default function Home() {
   return (
     <main>
-      <Hero video="drone-farol" eyebrow="Novo empreendimento · Gafanha da Nazaré">
+      <Hero video="drone-ria" eyebrow="Novo empreendimento · Gafanha da Nazaré">
         <h1>Entre a Ria <em>e o Mar.</em></h1>
         <p>Nove apartamentos exclusivos entre a Ria e o Oceano, com o Farol da Barra no horizonte. Onde o mar inspira o quotidiano.</p>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
@@ -32,7 +32,7 @@ export default function Home() {
             <p className="lead">T1, T2 e um T4 Duplex no topo com piscina privativa pensados para viver o ano inteiro ou para os dias longos de verão.</p>
             <div style={{ marginTop: 34 }}><Link href="/projeto" className="btn">Conhecer o projeto <Arrow /></Link></div>
           </div>
-          <Figure src="/img/exterior/fachada-principal.jpg" alt="Fachada principal do Icon Sailor" cap="Fachada principal" className="tall" />
+          <Clip name="fachada-esquina" cap="Fachada · A esquina" className="tall" />
         </div>
         <div className="wrap stats reveal">
           <div><b>9</b><span>Residências</span></div>

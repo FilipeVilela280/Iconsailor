@@ -21,6 +21,8 @@ const NOMES = {
   sala: 'Sala', jantar: 'Zona de refeições', cozinha: 'Cozinha', 'cozinha-ilha': 'Cozinha com ilha',
   quarto: 'Quarto', varanda: 'Varanda', 'sala-ripado': 'Sala · detalhe ripado', 'sala-varanda': 'Sala e varanda',
   'wc-azul': 'Casa de banho', 'wc-verde': 'Casa de banho', 'cobertura-piscina': 'Terraço com piscina', 'cobertura-terraco': 'Terraço',
+  estar: 'Sala de estar', 'sala-vista': 'Sala e vista', 'sala-noite': 'Sala ao anoitecer', 'quarto-2': 'Quarto', 't4-wc': 'Casa de banho',
+  'cobertura-lounge': 'Lounge da cobertura', 'cobertura-solario': 'Solário', 't4-fachada': 'Fachada do duplex',
 };
 const nomeImagem = (n) => NOMES[n] || NOMES[Object.keys(NOMES).sort((a, b) => b.length - a.length).find((k) => n.endsWith(k))] || n;
 
@@ -143,10 +145,7 @@ export default function TourVisita() {
         )}
       </section>
 
-      <footer className="tv-foot wrap">
-        <p>{v ? 'Arraste para olhar à volta, use as setas para passar de divisão em divisão e a planta para saltar de piso.' : 'Imagens meramente ilustrativas. A visita 360° desta tipologia estará disponível em breve.'}</p>
-        <p><Link href="/disponibilidade">Disponibilidade e preços</Link></p>
-      </footer>
+      
     </main>
   );
 }

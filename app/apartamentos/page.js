@@ -17,7 +17,7 @@ const MATERIALS = [
 const FEELINGS = [
   ['momento-luz', 'Luz', 'Vãos generosos que trazem o céu da Barra para dentro de casa.'],
   ['momento-quarto', 'Calma', 'Tons naturais, texturas suaves e um silêncio que convida a abrandar.'],
-  ['momento-varanda', 'Brisa', 'Varandas que prolongam a sala para o exterior.'],
+  ['cobertura-lounge', 'Brisa', 'Terraços que prolongam a casa para o exterior.'],
   ['momento-sala', 'Família', 'Espaços para crescer — apenas nove apartamentos exclusivos num lugar com alma.'],
 ];
 
@@ -61,7 +61,7 @@ export default function Apartamentos() {
 
       <section className="blk">
         <div className="wrap mosaic">
-          <Figure className="m4" src="/img/interiores/t4-cozinha.jpg" cap="Cozinha e jantar · T4 Duplex" sizes="65vw" />
+          <Figure className="m4" src="/img/interiores/t4-sala.jpg" cap="Sala e jantar · T4 Duplex" sizes="65vw" />
           <Figure className="m3" src="/img/interiores/t2-quarto.jpg" cap="Quarto · T2" sizes="35vw" />
           <Figure className="m2" src="/img/interiores/t2-1-cozinha-ilha.jpg" cap="Cozinha · T2.1" sizes="40vw" />
           <Figure className="m1" src="/img/interiores/t4-quarto.jpg" cap="Suite · T4 Duplex" sizes="60vw" />

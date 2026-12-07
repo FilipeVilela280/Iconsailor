@@ -19,11 +19,18 @@
 //   planta   posição do ponto na planta, em % (x da esquerda, y de cima)
 //   inicio   para onde a câmara olha ao entrar (yaw = esquerda/direita, pitch = cima/baixo)
 //   ligacoes setas para outras divisões: para = id de destino, yaw/pitch = onde fica a seta
+//   versoes  (opcional) várias versões da mesma divisão, que o cliente troca num botão no fundo do ecrã.
+//            Ex.: versoes: [ { nome: 'Cozinha verde', imagem: '...', cor: '#7d8f6e' },
+//                            { nome: 'Cozinha branca', imagem: '...', cor: '#efeae1' } ]
+//            A 1.ª é a que aparece primeiro. A escolha mantém-se nas outras divisões que tenham
+//            uma versão com o mesmo nome (útil para pôr a cozinha branca também na divisão "Cozinha").
+//            "cor" = cor da amostra redonda · "curto" = nome curto por baixo da amostra (opcional)
+//            versoesTitulo: 'Acabamento da cozinha'  → título por cima das amostras (opcional)
 //   capa     (opcional) imagem normal para o cartão na página Tour, ex: '/img/interiores/t4-sala.jpg'.
 //            Sem capa, o cartão usa a própria imagem 360 virada para o "inicio".
 //
 // Imagens 360 atualizadas a 30/11 (8000×4000, otimizadas para a web; originais em /_originais-360).
-// Os terraços e a casa de banho do quarto (piso 2) ainda usam as imagens antigas.
+// Terraços atualizados a 07/12 com as imagens 360° novas (mesmo enquadramento). A casa de banho do quarto (piso 2) ainda usa a imagem antiga.
 // Terraços e quarto do piso 2:
 // confirme as setas e os pontos na planta com ?editar=1
 // Para trocar uma imagem por uma de melhor qualidade, basta gravar o novo
@@ -76,6 +83,11 @@ export const DIVISOES = [
     nome: 'Jantar e ilha',
     piso: 'piso2',
     imagem: '/img/tour360/p2-jantar-ilha.jpg',
+    versoesTitulo: 'Acabamento da cozinha',
+    versoes: [
+      { nome: 'Cozinha verde', curto: 'verde', imagem: '/img/tour360/p2-jantar-ilha.jpg', cor: '#8a9a7b' },
+      { nome: 'Cozinha branca', curto: 'branca', imagem: '/img/tour360/p2-jantar-ilha-branca.jpg', cor: '#f1ede4' },
+    ],
     planta: { x: 21, y: 78 },
     inicio: { yaw: 0, pitch: -5 },
     ligacoes: [
@@ -91,9 +103,10 @@ export const DIVISOES = [
     imagem: '/img/tour360/terraco-1.jpg',
     planta: { x: 85, y: 66 },
     inicio: { yaw: -15, pitch: 0 },
+    // imagem nova (02/12): setas aproximadas, confirme com ?editar=1
     ligacoes: [
-      { para: 'p2-sala', yaw: -15, pitch: -4 },
-      { para: 'terraco-2', yaw: 70, pitch: -10 },
+      { para: 'p2-sala', yaw: -8, pitch: -4 },
+      { para: 'terraco-2', yaw: 80, pitch: -10 },
     ],
   },
   {
@@ -105,7 +118,7 @@ export const DIVISOES = [
     inicio: { yaw: 0, pitch: 0 },
     ligacoes: [
       { para: 'terraco-1', yaw: -84, pitch: -10 },
-      { para: 'p2-quarto', yaw: 5, pitch: -4 },
+      { para: 'p2-quarto', yaw: -9, pitch: -4 },
     ],
   },
   {

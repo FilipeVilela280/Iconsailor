@@ -7,7 +7,7 @@ export const metadata = { title: 'Localização' };
 export default function Localizacao() {
   return (
     <main>
-      <Hero short video="drone-ria" eyebrow="Localização">
+      <Hero short video="mar-atlantico" eyebrow="Localização">
         <h1>Gafanha da Nazaré, <em>Praia da Barra.</em></h1>
       </Hero>
 

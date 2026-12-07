@@ -141,3 +141,21 @@
   .t360-pin{width:16px;height:16px;margin:-8px 0 0 -8px}
   .t360-pin span{font-size:.52rem}
 }
+
+/* Versões da divisão — amostras de cor (ex.: cozinha verde / branca) */
+.t360-versoes{position:absolute;z-index:6;left:3vw;bottom:58px;padding:14px 18px 12px;background:rgba(243,239,232,.94);backdrop-filter:blur(10px);color:var(--tile);box-shadow:0 14px 40px rgba(0,0,0,.25);animation:t360-sw-in .4s ease}
+.t360-versoes small{display:block;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;opacity:.75;margin-bottom:10px}
+.t360-swatches{display:flex;gap:16px}
+.t360-swatch{display:flex;flex-direction:column;align-items:center;gap:7px;padding:0;border:0;background:none;color:var(--tile);cursor:pointer}
+.t360-swatch i{display:block;width:38px;height:38px;border-radius:50%;border:1px solid rgba(36,69,60,.25);box-shadow:inset 0 -6px 10px rgba(0,0,0,.08),0 0 0 3px transparent;transition:box-shadow .25s,transform .25s}
+.t360-swatch:hover i{transform:scale(1.06)}
+.t360-swatch.on i{box-shadow:inset 0 -6px 10px rgba(0,0,0,.08),0 0 0 3px #F3EFE8,0 0 0 4.5px var(--tile)}
+.t360-swatch span{font-size:.64rem;letter-spacing:.08em;text-transform:lowercase;opacity:.65;padding-bottom:3px;border-bottom:1.5px solid transparent;transition:opacity .25s,border-color .25s}
+.t360-swatch.on span{opacity:1;border-bottom-color:var(--tile)}
+@keyframes t360-sw-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:820px){
+  .t360-versoes{left:12px;bottom:auto;top:calc(var(--nav-h) + 96px);padding:10px 12px 8px}
+  .t360-swatches{gap:12px}
+  .t360-swatch i{width:30px;height:30px}
+}
+@media (max-height:560px) and (orientation:landscape){.t360-versoes{bottom:12px;padding:8px 10px}}

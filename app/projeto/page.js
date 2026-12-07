@@ -19,7 +19,7 @@ const FEATURES = [
 export default function Projeto() {
   return (
     <main>
-      <Hero short video="fachada-rua" eyebrow="Projeto">
+      <Hero short video="cobertura-terraco" eyebrow="Projeto">
         <h1>Arquitetura <em>com maré.</em></h1>
       </Hero>
 
@@ -83,7 +83,7 @@ export default function Projeto() {
             <p className="lead">Com 180,72 m², o T4 Duplex foi pensado para famílias que valorizam a privacidade e a convivência em grande escala. O piso inferior acolhe as áreas de descanso; o superior abre-se por completo para terraços panorâmicos com piscina. Uma verdadeira moradia suspensa no topo da Praia da Barra.</p>
             <div style={{ marginTop: 34 }}><Link href="/tour?cena=t4-piscina" className="btn light">Visitar em tour <Arrow /></Link></div>
           </div>
-          <Clip name="drone-ria" cap="Drone · Cobertura e Ria" className="wide" />
+          <Clip name="cobertura-terraco" cap="Cobertura · Vista para a Ria" className="wide" />
         </div>
       </section>
     </main>
