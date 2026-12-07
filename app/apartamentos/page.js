@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import SeaLines from '@/components/SeaLines';
-import { Hero, Figure, Clip } from '@/components/Media';
+import { Hero, Figure } from '@/components/Media';
 import Carousel from '@/components/Carousel';
 import { TYPES, TYPE_ORDER, plan } from '@/data/types';
 
@@ -15,10 +15,10 @@ const MATERIALS = [
   ['blue', 'Azul atlântico', 'Azulejo de banho em tons profundos de oceano.', '/img/materiais/azulejo-azul.jpg'],
 ];
 const FEELINGS = [
-  ['momento-luz', 'Luz', 'Vãos generosos que trazem o céu da Barra para dentro de casa.'],
-  ['momento-quarto', 'Calma', 'Tons naturais, texturas suaves e um silêncio que convida a abrandar.'],
-  ['cobertura-lounge', 'Brisa', 'Terraços que prolongam a casa para o exterior.'],
-  ['momento-sala', 'Família', 'Espaços para crescer — apenas nove apartamentos exclusivos num lugar com alma.'],
+  ['/img/interiores/t4-sala-vista.jpg', 'Luz', 'Vãos generosos que trazem o céu da Barra para dentro de casa.'],
+  ['/img/interiores/t4-quarto.jpg', 'Calma', 'Tons naturais, texturas suaves e um silêncio que convida a abrandar.'],
+  ['/img/exterior/cobertura-terraco.jpg', 'Brisa', 'Terraços que prolongam a casa para o exterior.'],
+  ['/img/interiores/t4-jantar.jpg', 'Família', 'Espaços para crescer — apenas nove apartamentos exclusivos num lugar com alma.'],
 ];
 
 export default function Apartamentos() {
@@ -112,9 +112,9 @@ export default function Apartamentos() {
           <p className="eyebrow">Sentir</p>
           <h2 className="h2">Mais do que metros quadrados, <em>uma forma de estar.</em></h2>
           <div className="clips feelings">
-            {FEELINGS.map(([clip, h, p]) => (
-              <div key={clip} className="reveal">
-                <Clip name={clip} style={{ aspectRatio: '4/5' }} zoom={false} />
+            {FEELINGS.map(([src, h, p]) => (
+              <div key={src} className="reveal">
+                <Figure src={src} alt={h} style={{ aspectRatio: '4/5' }} sizes="(max-width: 900px) 50vw, 25vw" />
                 <h3 className="feel-h">{h}</h3>
                 <p className="feel-p">{p}</p>
               </div>

@@ -14,7 +14,7 @@ export default function YouTubeFilm({ poster = FILM.poster, title = 'Entre a Ria
       <img src={poster} alt="Filme Icon Sailor" />
       {playing ? (
         <video
-          ref={ref} src={FILM.src} poster={poster} controls autoPlay playsInline title="Filme Icon Sailor"
+          ref={ref} src={FILM.srcMobile && window.innerWidth < 900 ? FILM.srcMobile : FILM.src} poster={poster} controls autoPlay playsInline title="Filme Icon Sailor"
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', background: '#000', zIndex: 3 }}
         />
       ) : (

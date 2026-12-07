@@ -1,5 +1,6 @@
 // Filme principal (ficheiro próprio em /public/video) e clipes curtos em /public/video
-export const FILM = { src: '/video/icon-sailor-filme.mp4', poster: '/video/icon-sailor-filme.jpg' };
+// srcMobile: versão 720p, usada em ecrãs pequenos (mais leve para dados móveis)
+export const FILM = { src: '/video/icon-sailor-filme.mp4', srcMobile: '/video/icon-sailor-filme-m.mp4', poster: '/video/icon-sailor-filme.jpg' };
 
 export const CLIPS = [
   ['drone-ria', 'Vista aérea · Barra e Ria'],
