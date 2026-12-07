@@ -39,7 +39,7 @@ export default function Navbar() {
           {LINKS.map(([href, label]) => (
             <Link key={href} href={href} className={path === href ? 'on' : ''}>{label}</Link>
           ))}
-          <a href={BROCHURE.href} download={BROCHURE.filename} target="_blank" rel="noopener">Brochura</a>
+          <Link href={BROCHURE.viewer} className={path === BROCHURE.viewer ? 'on' : ''}>Brochura</Link>
           <Link href="/disponibilidade?contacto=1" className="cta">Agendar visita</Link>
         </div>
         <button className="burger" aria-label="Menu" onClick={() => setOpen(!open)}>

@@ -31,7 +31,7 @@ export default function Projeto() {
             <p className="lead">Entre a ria e o oceano, a Gafanha da Nazaré revela uma forte ligação à água e à tradição marítima. Uma identidade que inspira a fachada do Icon Sailor, revestida em azulejo porcelânico.</p>
             <p className="lead">Uma grelha em betão de tom travertino repete-se piso a piso, criando varandas profundas, sombra natural e privacidade.</p>
           </div>
-          <Figure className="tall" src="/img/exterior/ext-tres-quartos.jpg" cap="Fachada nascente · Fim de tarde" />
+          <Figure className="tall" src="/img/exterior/fachada-principal.jpg" cap="Fachada nascente · Fim de tarde" />
         </div>
       </section>
 

@@ -30,6 +30,7 @@ export default function Footer() {
             <Link href="/localizacao">Localização</Link>
             <Link href="/video">Vídeo</Link>
             <Link href="/tour">Tour virtual</Link>
+            <Link href={BROCHURE.viewer}>Brochura digital</Link>
             <a href={BROCHURE.href} download={BROCHURE.filename} target="_blank" rel="noopener">Brochura (PDF)</a>
           </div>
           {CONTACTS.map((c) => (

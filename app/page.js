@@ -60,15 +60,16 @@ export default function Home() {
 
       <section className="blk" id="brochura">
         <div className="wrap split">
-          <a href={BROCHURE.href} download={BROCHURE.filename} target="_blank" rel="noopener" className="reveal" style={{ position: 'relative', display: 'block', aspectRatio: '1400 / 990', overflow: 'hidden', boxShadow: '0 30px 60px -30px rgba(36,69,60,.45)' }} aria-label="Descarregar a brochura">
+          <Link href={BROCHURE.viewer} className="reveal" style={{ position: 'relative', display: 'block', aspectRatio: '842 / 595', overflow: 'hidden', boxShadow: '0 30px 60px -30px rgba(36,69,60,.45)' }} aria-label="Folhear a brochura digital">
             <Image src={BROCHURE.cover} alt="Capa da brochura Icon Sailor" fill sizes="(max-width: 900px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
-          </a>
+          </Link>
           <div className="reveal">
             <p className="eyebrow">Brochura</p>
             <h2 className="h2">Leve o Icon Sailor <em>consigo.</em></h2>
-            <p className="lead">Toda a informação do empreendimento num só documento: conceito, imagens, tipologias, plantas e acabamentos. Ideal para ler com calma ou partilhar com a família.</p>
+            <p className="lead">Toda a informação do empreendimento num só documento: conceito, imagens, tipologias, plantas e acabamentos. Folheie-a aqui mesmo, página a página, ou descarregue o PDF para ler com calma e partilhar com a família.</p>
             <div style={{ marginTop: 34, display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'center' }}>
-              <a href={BROCHURE.href} download={BROCHURE.filename} target="_blank" rel="noopener" className="btn solid">Descarregar brochura <Download /></a>
+              <Link href={BROCHURE.viewer} className="btn solid">Folhear brochura <Arrow /></Link>
+              <a href={BROCHURE.href} download={BROCHURE.filename} target="_blank" rel="noopener" className="btn">Descarregar PDF <Download /></a>
               <span style={{ fontSize: '.85rem', opacity: 0.7 }}>{BROCHURE.meta}</span>
             </div>
           </div>

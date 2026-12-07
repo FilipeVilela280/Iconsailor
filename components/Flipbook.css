@@ -1,0 +1,164 @@
+/* Brochura digital (components/Flipbook.js) */
+.fb {
+  --fb-bg: var(--tile);
+  background: radial-gradient(120% 80% at 50% 30%, #2c5248 0%, var(--fb-bg) 60%, #1a332c 100%);
+  color: var(--stone);
+  min-height: 100vh;
+  padding: calc(var(--nav-h) + 28px) 0 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px
+}
+.fb.is-full { padding-top: 20px; overflow: auto }
+.fb .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0) }
+
+.fb-top {
+  width: min(2300px, 96vw);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap
+}
+.fb-top .eyebrow { color: var(--celadon) }
+.fb-top h1 { font-size: clamp(2rem, 3.4vw, 3rem); margin-top: 6px; color: var(--white) }
+.fb-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap }
+.fb-chap select {
+  font: 500 .8rem var(--sans);
+  letter-spacing: .08em;
+  color: var(--stone);
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(243, 239, 232, .35);
+  height: 46px;
+  padding: 0 38px 0 14px;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--stone) 50%), linear-gradient(-45deg, transparent 50%, var(--stone) 50%);
+  background-position: right 18px center, right 13px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer
+}
+.fb-chap option { color: var(--ink) }
+.fb-ico {
+  width: 46px; height: 46px;
+  display: grid; place-items: center;
+  border: 1px solid rgba(243, 239, 232, .35);
+  background: rgba(255, 255, 255, .06);
+  color: var(--stone);
+  cursor: pointer;
+  transition: background .3s var(--ease)
+}
+.fb-ico:hover, .fb-ico[aria-pressed="true"] { background: rgba(255, 255, 255, .18) }
+.fb-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4 }
+.fb .btn.solid { background: var(--oak); border-color: var(--oak) }
+.fb .btn.solid:hover { background: var(--white); border-color: var(--white); color: var(--tile) }
+.fb-dl { padding: 13px 22px }
+
+/* palco */
+.fb-stage {
+  position: relative;
+  width: min(2400px, 98vw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 56px;
+  align-items: center;
+  gap: 14px
+}
+.fb-book {
+  --avail: calc(100vh - var(--nav-h) - 215px);
+  perspective: 3000px;
+  display: flex;
+  justify-content: center;
+  min-height: 200px
+}
+.is-full .fb-book { --avail: calc(100vh - 230px) }
+.fb-spread {
+  --ratio: 1684 / 595;
+  position: relative;
+  aspect-ratio: var(--ratio);
+  width: min(100%, calc(var(--avail) * 1684 / 595));
+  transform-style: preserve-3d;
+  cursor: zoom-in
+}
+.fb-spread.one { --ratio: 842 / 595; width: min(100%, calc(var(--avail) * 842 / 595)) }
+/* livro fechado (capa / contracapa): sem sombra de lombada */
+.fb-spread.closed::after { display: none }
+.fb-spread.two::after {
+  /* lombada: sombra entre as duas páginas */
+  content: ""; position: absolute; inset: 0 auto 0 50%; width: 60px; translate: -50%; z-index: 3;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, .10) 42%, rgba(0, 0, 0, .22) 50%, rgba(0, 0, 0, .10) 58%, transparent);
+  pointer-events: none
+}
+.fb-half { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; background: #f3f4f1; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .6) }
+.fb-half.l { left: 0 }
+.fb-half.r { right: 0 }
+.fb-half.full { inset: 0; width: 100% }
+.fb-spread img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none }
+.blank { position: absolute; inset: 0; background: #f3f4f1 }
+
+/* virar a página sobre a lombada */
+.fb-turn { position: absolute; inset: 0; z-index: 2; pointer-events: none; transform-style: preserve-3d }
+.fb-leaf { position: absolute; top: 0; bottom: 0; width: 50%; transform-style: preserve-3d }
+.fb-leaf.fwd { left: 50%; transform-origin: left center; animation: fbFwd .9s var(--ease) forwards }
+.fb-leaf.back { left: 0; transform-origin: right center; animation: fbBack .9s var(--ease) forwards }
+.fb-leaf .face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #f3f4f1 }
+.fb-leaf .rear { transform: rotateY(180deg) }
+.fb-leaf .face::after { content: ""; position: absolute; inset: 0; animation: fbShade .9s var(--ease) forwards; pointer-events: none }
+@keyframes fbFwd { from { transform: rotateY(0) } to { transform: rotateY(-180deg) } }
+@keyframes fbBack { from { transform: rotateY(0) } to { transform: rotateY(180deg) } }
+@keyframes fbShade { 0% { background: rgba(0, 0, 0, 0) } 50% { background: rgba(0, 0, 0, .28) } 100% { background: rgba(0, 0, 0, 0) } }
+
+/* uma página (telemóvel) */
+.fb-leaf1 { position: absolute; inset: 0; z-index: 2; pointer-events: none; backface-visibility: hidden }
+.fb-leaf1.fwd { transform-origin: left center; animation: fbOne .6s var(--ease) forwards }
+.fb-leaf1.back { transform-origin: right center; animation: fbOneB .6s var(--ease) forwards }
+@keyframes fbOne { to { transform: rotateY(-100deg); filter: brightness(.55) } }
+@keyframes fbOneB { to { transform: rotateY(100deg); filter: brightness(.55) } }
+
+/* zoom: a dupla página cresce e o palco faz scroll */
+.fb-book.zoomed { overflow: auto; max-height: calc(100vh - var(--nav-h) - 200px); justify-content: flex-start; border: 1px solid rgba(243, 239, 232, .2) }
+.fb-book.zoomed .fb-spread { width: 200%; flex: none; cursor: zoom-out }
+.fb-book.zoomed .fb-spread.one { width: 250% }
+
+.fb-nav {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid rgba(243, 239, 232, .4);
+  background: transparent; color: var(--stone);
+  cursor: pointer;
+  transition: background .3s var(--ease), opacity .3s
+}
+.fb-nav:hover:not(:disabled) { background: var(--stone); color: var(--tile) }
+.fb-nav:disabled { opacity: .25; cursor: default }
+.fb-nav.prev .arrow { transform: scaleX(-1) }
+
+/* contador e progresso */
+.fb-bar { width: min(2100px, 90vw); margin: 0 auto; display: flex; align-items: center; gap: 18px }
+.fb-count { font: 500 1.3rem var(--serif); white-space: nowrap; min-width: 4.5em }
+.fb-count i { font-style: normal; opacity: .55; font-size: 1rem }
+.fb-progress { flex: 1; height: 1px; background: rgba(243, 239, 232, .25) }
+.fb-progress span { display: block; height: 100%; background: var(--celadon); transition: width .5s var(--ease) }
+
+/* fim */
+.fb-end { width: min(2100px, 90vw); margin: 18px auto 0; padding-top: 30px; border-top: 1px solid rgba(243, 239, 232, .2); display: flex; flex-wrap: wrap; gap: 18px 30px; align-items: center; justify-content: space-between }
+.fb-end p { font: italic 1.35rem/1.35 var(--serif); max-width: 34ch }
+.fb-end div { display: flex; gap: 12px; flex-wrap: wrap }
+.fb-end .btn:not(.solid) { color: var(--stone) }
+.fb-end .btn:not(.solid):hover { background: var(--stone); color: var(--tile); border-color: var(--stone) }
+.fb-end small { flex-basis: 100%; opacity: .6; font-size: .8rem }
+.is-full .fb-end { display: none }
+
+@media (max-width: 760px) {
+  .fb { padding-top: calc(var(--nav-h) + 16px) }
+  .fb-stage { grid-template-columns: minmax(0, 1fr); width: 100vw }
+  .fb-nav { display: none }
+  .fb-spread.one { width: 100% }
+  .fb-dl span { display: none }
+  .fb-tools { width: 100% }
+  .fb-chap { flex: 1 }
+  .fb-chap select { width: 100% }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fb-turn, .fb-leaf1 { display: none }
+}
