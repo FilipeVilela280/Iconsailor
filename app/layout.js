@@ -28,7 +28,7 @@ export default async function RootLayout({ children }) {
   // Estados das frações vindos da folha Google Sheets (atualiza a cada 60 s). Ver data/sheet.js
   const statuses = await getStatuses();
   return (
-    <html lang="pt">
+    <html lang="pt" suppressHydrationWarning>
       <body>
         <UnitStatus data={statuses}>
           <Navbar />

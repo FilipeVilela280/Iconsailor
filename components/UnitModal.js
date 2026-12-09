@@ -11,19 +11,19 @@ import { BROCHURE } from '@/data/brochure';
 import ParkingPlan from './ParkingPlan';
 import { spotsOf, parkingArea, SPOT_TYPE } from '@/data/parking';
 import { openLightbox } from './SiteEffects';
+import FichaPrint from './FichaPrint';
 
 /** Ficha da fração no estilo "folha de planta": dados à esquerda, planta ao centro */
-export default function UnitModal({ unitId, onClose, onSelect, startWithForm }) {
+export default function UnitModal({ unitId, onClose, startWithForm }) {
   const u = UNITS.find((x) => x.id === unitId);
   const t = u && TYPES[u.model];
   const [tab, setTab] = useState('planta');
   const [i, setI] = useState(0);
   const [showForm, setShowForm] = useState(!!startWithForm);
   const [sent, setSent] = useState(false);
-  const [view, setView] = useState(null); // andar escolhido no alçado (null = o da fração)
   const formRef = useRef(null);
 
-  useEffect(() => { setTab(startWithForm ? 'contacto' : 'planta'); setI(0); setShowForm(!!startWithForm); setSent(false); setView(null); }, [unitId, startWithForm]);
+  useEffect(() => { setTab(startWithForm ? 'contacto' : 'planta'); setI(0); setShowForm(!!startWithForm); setSent(false); }, [unitId, startWithForm]);
   useEffect(() => {
     document.body.style.overflow = u ? 'hidden' : '';
     const onKey = (e) => e.key === 'Escape' && onClose();
@@ -70,39 +70,21 @@ export default function UnitModal({ unitId, onClose, onSelect, startWithForm }) 
             <div className="tot"><dt>Área total<small>Total area</small></dt><dd>{m2(u.int + ext)}</dd></div>
           </dl>
 
+          {/* Alçado e planta do piso: só informativos (para ver outra fração, fecha-se a ficha e escolhe-se na lista) */}
           <div className="s2-block">
-            <h6>Alçado <small>/ Clique num andar</small></h6>
-            <Elevation
-              floors={floors}
-              current={view}
-              size="100%"
-              onPick={(f) => setView(floors.includes(f) ? null : f)}
-            />
+            <h6>Alçado <small>/ Elevation</small></h6>
+            <Elevation floors={floors} current={null} size="100%" />
           </div>
           <div className="s2-block">
-            {view === null ? (
-              <>
-                <h6>{floorLabel(u)} <small>/ Floor</small></h6>
-                <div className="s2-keys">
-                  {floors.map((f) => (
-                    <div key={f}>
-                      <KeyPlan floor={f} selected={u.id} mono onSelect={(id) => id !== u.id && onSelect(id)} />
-                      {floors.length > 1 && <small>{FLOORS[f].name}</small>}
-                    </div>
-                  ))}
+            <h6>{floorLabel(u)} <small>/ Floor</small></h6>
+            <div className="s2-keys">
+              {floors.map((f) => (
+                <div key={f}>
+                  <KeyPlan floor={f} selected={u.id} mono />
+                  {floors.length > 1 && <small>{FLOORS[f].name}</small>}
                 </div>
-              </>
-            ) : (
-              <>
-                <h6>{FLOORS[view].name} <small>/ Escolha uma fração</small></h6>
-                <div className="s2-keys">
-                  <div>
-                    <KeyPlan floor={view} onSelect={(id) => id !== u.id && onSelect(id)} />
-                  </div>
-                </div>
-                <button className="s2-back" onClick={() => setView(null)}>← Voltar à fração {u.id}</button>
-              </>
-            )}
+              ))}
+            </div>
           </div>
           <div className="s2-block s2-park" onClick={() => setTabSafe('garagem')}>
             <h6>Estacionamento <small>/ Parking</small></h6>
@@ -119,6 +101,7 @@ export default function UnitModal({ unitId, onClose, onSelect, startWithForm }) 
             <div><span>Preço</span><b>{u.price ? u.price : 'Sob consulta'}</b></div>
             <div><span>Estacionamento</span><b>{lug(spots.length)}</b></div>
           </div>
+          <button className="s2-back s2-all" onClick={onClose}>← Ver todas as frações</button>
         </aside>
 
         {/* ---------- planta / fotos / áreas ---------- */}
@@ -141,7 +124,7 @@ export default function UnitModal({ unitId, onClose, onSelect, startWithForm }) 
 
           {tab === 'garagem' && (
             <div className="s2-garage">
-              <div className="s2-garage-map"><ParkingPlan unit={u.id} onPick={(id) => id !== u.id && onSelect(id)} /></div>
+              <div className="s2-garage-map"><ParkingPlan unit={u.id} /></div>
               <div className="s2-garage-list">
                 <h6>Lugares da fração {u.id}</h6>
                 {spots.map((s) => (
@@ -185,40 +168,8 @@ export default function UnitModal({ unitId, onClose, onSelect, startWithForm }) 
             </form>
           )}
 
-          {/* ---------- versão para impressão (só aparece ao imprimir) ---------- */}
-          <div className="s2-print">
-            <div className="pp-plans">
-              {t.plans.map((p, k) => (
-                <figure key={p}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={plan(p)} alt="" />
-                  {t.plans.length > 1 && <figcaption>{t.planNames[k]}</figcaption>}
-                </figure>
-              ))}
-            </div>
-            <div className="pp-page">
-              <div className="pp-head"><span>ICON <i>SAILOR</i></span><b>{t.name} · {u.id} · Fotografias</b></div>
-              <div className="pp-photos">
-                {t.gal.map((n) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img key={n} src={img(n)} alt="" />
-                ))}
-              </div>
-            </div>
-            <div className="pp-page">
-              <div className="pp-head"><span>ICON <i>SAILOR</i></span><b>{t.name} · {u.id} · Estacionamento</b></div>
-              <div className="pp-garage">
-                <ParkingPlan unit={u.id} />
-                <div className="s2-garage-list">
-                  {spots.map((sp) => (
-                    <div key={sp.n} className="spot"><span className="num">Nº {sp.n}</span><span className="typ">{SPOT_TYPE[sp.t]}</span><b>{m2(sp.a)}</b></div>
-                  ))}
-                  <div className="spot tot"><span className="num">Total</span><span className="typ">{lug(spots.length)}</span><b>{m2(parkingArea(u.id))}</b></div>
-                </div>
-              </div>
-              <p className="s2-legal">Sem escala. Informação, imagens e áreas meramente indicativas, sujeitas a alteração sem aviso prévio; não têm valor contratual.</p>
-            </div>
-          </div>
+          {/* ---------- versão para impressão (só aparece ao imprimir) — ver FichaPrint.js ---------- */}
+          <div className="s2-print"><FichaPrint u={u} /></div>
 
           <div className="s2-foot">
             <Link href={`/tour?cena=${t.tour}`} className="btn solid">Tour virtual <Arrow /></Link>

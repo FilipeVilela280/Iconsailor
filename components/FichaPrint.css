@@ -1,0 +1,139 @@
+/* Ficha da fração para impressão (components/FichaPrint.js) — desenho igual ao da brochura.
+   A4 horizontal, 4 páginas. No ecrã fica escondida. */
+.fp { display: none }
+
+@media print {
+  @page { size: A4 landscape; margin: 0 }
+
+  /* esconde a ficha do ecrã e mostra só estas páginas */
+  .modal .sheet2 { display: block !important; width: auto !important; height: auto !important; box-shadow: none; background: none }
+  .modal .sheet2 > .s2-side { display: none !important }
+  .modal .s2-main { display: block !important; overflow: visible !important }
+  .modal .s2-print { display: block !important; margin: 0; padding: 0 }
+  .fp { display: block; color: var(--tile); font-family: var(--sans) }
+
+  .fp-page {
+    position: relative;
+    width: 297mm; height: 210mm;
+    padding: 14mm 18mm 12mm;
+    background: #F4F4F1;
+    overflow: hidden;
+    break-after: page; page-break-after: always;
+    display: flex; flex-direction: column
+  }
+  .fp-page:last-child { break-after: auto; page-break-after: auto }
+
+  /* cabeçalho: ICON SAILOR pequeno, como na brochura */
+  .fp-head { display: flex; align-items: center; gap: 6mm; height: 8mm; flex: none; color: var(--muted) }
+  .fp-logo { height: 5.5mm; width: auto; color: var(--tile) }
+  .fp-head span { font-size: 6.5pt; letter-spacing: .32em; text-transform: uppercase; margin-left: auto }
+  .fp-head b { font: 400 9pt var(--serif); color: var(--oak); letter-spacing: .1em }
+
+  /* tipografia da brochura */
+  .fp-eyebrow { font-size: 6.2pt; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; color: var(--oak); margin: 0 0 3mm }
+  .fp h1 { font: 400 52pt/0.95 var(--serif); margin: 0; color: var(--tile) }
+  .fp h2 { font: 400 17pt/1.15 var(--serif); letter-spacing: .16em; text-transform: uppercase; margin: 0; color: var(--tile) }
+  .fp-sub { font: italic 400 11.5pt var(--serif); color: var(--muted); margin: 2mm 0 0 }
+  .fp-rule { width: 14mm; height: .3mm; background: var(--oak); margin: 6mm 0 }
+  .fp p { font-size: 8.2pt; line-height: 1.6; margin: 0 0 3mm }
+  .fp-en { font: italic 10pt/1.5 var(--serif) !important; color: var(--muted) }
+  .fp-legal { margin-top: auto !important; padding-top: 4mm; font-size: 5.6pt !important; line-height: 1.4 !important; color: var(--muted); max-width: 200mm }
+  .fp-legal.light { color: rgba(243, 239, 232, .65) }
+
+  /* tabela de linhas finas (Área bruta / Area …) */
+  .fp-table { border-top: .2mm solid rgba(36, 69, 60, .25) }
+  .fp-row { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; padding: 2.1mm 0; border-bottom: .2mm solid rgba(36, 69, 60, .25) }
+  .fp-row span { font-size: 7.2pt; color: var(--ink) }
+  .fp-row span i { display: inline; margin-left: 1.5mm; font: italic 9pt var(--serif); color: var(--muted) }
+  .fp-row b { font: 500 11pt var(--serif); color: var(--tile); white-space: nowrap }
+  .fp-row b small { font-size: 8pt; color: var(--muted) }
+  .fp-row.strong b { font-size: 14pt }
+  .fp-row.strong span { font-weight: 600 }
+  .fp-table.small .fp-row { padding: 1.5mm 0 }
+  .fp-table.small .fp-row b { font-size: 10pt }
+  .fp-cap { font-size: 6.2pt !important; letter-spacing: .26em; text-transform: uppercase; color: var(--oak); margin: 4mm 0 1mm !important; font-weight: 600 }
+
+  /* ---- página 1 ---- */
+  .fp-p1 { flex: 1; min-height: 0; display: grid; grid-template-columns: 82mm 1fr; gap: 14mm; padding-top: 8mm }
+  .fp-data { display: flex; flex-direction: column; min-height: 0 }
+  .fp-desc { margin-top: 4mm !important; color: var(--muted) }
+  .fp-key { display: flex; gap: 4mm; margin-top: auto; padding-bottom: 2mm }
+  .fp-key figure { margin: 0; width: 24mm }
+  .fp-key svg { width: 100%; height: auto; max-height: 17mm }
+  .fp-key figcaption { font-size: 5.8pt; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-top: 1mm }
+  .fp-plans { min-height: 0; display: flex; gap: 8mm; align-items: stretch; background: #fff; padding: 8mm }
+  .fp-plans figure { flex: 1; margin: 0; min-height: 0; display: flex; flex-direction: column; align-items: center }
+  .fp-plans img { flex: 1; min-height: 0; width: 100%; object-fit: contain }
+  .fp-plans figcaption { font-size: 6pt; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin-top: 3mm }
+
+  /* ---- página 2 ---- */
+  .fp-p2 { flex: 1; min-height: 0; display: grid; grid-template-columns: 70mm 1fr; gap: 12mm; padding-top: 8mm }
+  .fp-text { display: flex; flex-direction: column; justify-content: center }
+  .fp-photos { min-height: 0; display: grid; gap: 2.5mm; grid-template-columns: 1.55fr 1fr; grid-template-rows: 1fr 1fr }
+  .fp-photos img { width: 100%; height: 100%; object-fit: cover; min-height: 0 }
+  .fp-photos img:first-child { grid-row: 1 / 3 }
+  .fp-photos.n1 { grid-template-columns: 1fr }
+  .fp-photos.n2 { grid-template-columns: 1fr 1fr }
+  .fp-photos.n2 img:first-child { grid-row: 1 / 3 }
+  .fp-photos.n2 img:last-child { grid-row: 1 / 3 }
+
+  /* ---- página 3 ---- */
+  .fp-p3 { flex: 1; min-height: 0; display: grid; grid-template-columns: 78mm 52mm 1fr; gap: 12mm; padding-top: 6mm }
+  .fp-p3.duplex { grid-template-columns: 124mm 34mm 1fr; gap: 9mm }
+  .fp-p3.duplex .fp-levels { display: grid; grid-template-columns: 1fr 1fr; gap: 0 7mm; align-items: start }
+  .fp-p3 .fp-rule { margin: 4mm 0 }
+  .fp-p3 .fp-table.small .fp-row { padding: 1.15mm 0 }
+  .fp-p3 .fp-cap { margin: 3mm 0 .8mm !important }
+  .fp-rooms { min-height: 0; overflow: hidden }
+  .fp-elev svg { width: 100%; height: auto; max-height: 110mm }
+  .fp-park { display: flex; flex-direction: column; min-height: 0 }
+  .fp-parkmap { background: #fff; padding: 5mm; margin-bottom: 4mm }
+  .fp-parkmap svg { width: 100%; height: auto; max-height: 95mm }
+
+  /* ---- página 4: contracapa verde ---- */
+  .fp-back { padding: 0; background: var(--tile); color: var(--stone) }
+  .fp-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+  .fp-backin { position: absolute; left: 18mm; right: 18mm; bottom: 12mm; text-align: center; display: flex; flex-direction: column; align-items: center }
+  .fp-back .fp-eyebrow { color: var(--sand) }
+  .fp-contacts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10mm; margin: 3mm 0 5mm; width: 100% }
+  .fp-contacts div { border-top: .2mm solid rgba(243, 239, 232, .35); padding-top: 3mm }
+  .fp-contacts small { display: block; font-size: 5.8pt; letter-spacing: .26em; text-transform: uppercase; color: var(--sand) }
+  .fp-contacts b { display: block; font: 400 13pt var(--serif); margin: 1.5mm 0 1mm; color: #fff }
+  .fp-contacts span { display: block; font-size: 7.4pt; line-height: 1.6 }
+  .fp-addr { font-size: 6.8pt !important; letter-spacing: .14em; color: var(--stone) }
+}
+
+/* ---- Papel na vertical (o Chrome do Android imprime sempre em pé e ignora "A4 landscape") ----
+   O mesmo conteúdo, reorganizado em A4 vertical. O navegador escolhe automaticamente. */
+@media print and (orientation: portrait) {
+  .fp-page { width: 210mm; height: 297mm; padding: 14mm 14mm 11mm }
+
+  /* p1: dados em duas colunas por cima, planta em baixo */
+  .fp-p1 { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 7mm; padding-top: 6mm }
+  .fp-data { display: grid; grid-template-columns: 1fr 1.15fr; column-gap: 10mm; align-content: start }
+  .fp-data > * { grid-column: 1 }
+  .fp-data > .fp-table { grid-column: 2; grid-row: 1 / span 6; align-self: start }
+  .fp-data .fp-rule { margin: 4mm 0 }
+  .fp h1 { font-size: 44pt }
+  .fp-key { margin-top: 3mm }
+  .fp-plans { padding: 6mm }
+
+  /* p2: texto em cima, fotografias em baixo */
+  .fp-p2 { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 7mm; padding-top: 6mm }
+  .fp-text { display: block }
+  .fp-photos { grid-template-columns: 1fr 1fr; grid-template-rows: 1.4fr 1fr }
+  .fp-photos img:first-child { grid-row: auto; grid-column: 1 / 3 }
+  .fp-photos.n2 { grid-template-rows: 1fr 1fr; grid-template-columns: 1fr }
+  .fp-photos.n2 img:first-child, .fp-photos.n2 img:last-child { grid-row: auto; grid-column: auto }
+
+  /* p3: divisões e alçado à esquerda, estacionamento à direita */
+  .fp-p3, .fp-p3.duplex { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 6mm 10mm; padding-top: 6mm }
+  .fp-rooms { grid-column: 1; grid-row: 1 }
+  .fp-elev { grid-column: 1; grid-row: 2; max-width: 60mm }
+  .fp-park { grid-column: 2; grid-row: 1 / 3 }
+  .fp-p3.duplex .fp-levels { grid-template-columns: 1fr }
+  .fp-parkmap svg { max-height: 120mm }
+
+  /* contracapa: contactos uns por baixo dos outros */
+  .fp-contacts { grid-template-columns: 1fr; gap: 3mm; max-width: 110mm }
+}

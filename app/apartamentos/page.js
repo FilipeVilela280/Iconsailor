@@ -11,14 +11,14 @@ const MATERIALS = [
   ['oak', 'Carvalho natural', 'Pavimento em soalho de carvalho e ripados em madeira maciça.', '/img/materiais/carvalho.jpg'],
   ['tile', 'Azulejo verde-água', 'Cerâmica vidrada artesanal na fachada e nas cozinhas.', '/img/materiais/azulejo-verde.jpg'],
   ['terr', 'Terrazzo claro', 'Pavimentos e paredes das casas de banho em grande formato.', '/img/materiais/terrazzo.jpg'],
-  ['trav', 'Betão travertino', 'Estrutura de fachada em tom areia, mate e intemporal.', '/img/materiais/betao-travertino.jpg'],
+  ['trav', 'Betão aparente', 'Estrutura de fachada em betão, mate e intemporal.', '/img/materiais/betao-travertino.jpg'],
   ['blue', 'Azul atlântico', 'Azulejo de banho em tons profundos de oceano.', '/img/materiais/azulejo-azul.jpg'],
 ];
 const FEELINGS = [
   ['/img/interiores/t4-sala-vista.jpg', 'Luz', 'Vãos generosos que trazem o céu da Barra para dentro de casa.'],
   ['/img/interiores/t4-quarto.jpg', 'Calma', 'Tons naturais, texturas suaves e um silêncio que convida a abrandar.'],
   ['/img/exterior/cobertura-terraco.jpg', 'Brisa', 'Terraços que prolongam a casa para o exterior.'],
-  ['/img/interiores/t4-jantar.jpg', 'Família', 'Espaços para crescer — apenas nove apartamentos exclusivos num lugar com alma.'],
+  ['/img/interiores/t4-jantar.jpg', 'Família', 'Espaços para crescer apenas nove apartamentos exclusivos num lugar com alma.'],
 ];
 
 export default function Apartamentos() {

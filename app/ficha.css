@@ -41,8 +41,9 @@
   .sheet2 .s2-legal{display:none}
 }
 @media print{.sheet2{max-height:none;width:100%;grid-template-columns:62mm 1fr}}
-/* Alçado clicável na ficha */
-.sheet2 .s2-block svg .u{cursor:pointer}
-.sheet2 .s2-block svg .u:hover rect:first-child{fill:#9CC5B2}
+/* Alçado e planta do piso na ficha: só informativos, sem clique */
+.sheet2 .s2-block svg .u{cursor:default}
 .sheet2 .s2-back{margin-top:8px;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--tile);background:none;border:0;padding:0;cursor:pointer}
 .sheet2 .s2-back:hover{text-decoration:underline}
+.sheet2 .s2-all{margin-top:14px;align-self:flex-start}
+@media print{.sheet2 .s2-all{display:none}}
