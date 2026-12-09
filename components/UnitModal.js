@@ -50,7 +50,21 @@ export default function UnitModal({ unitId, onClose, startWithForm }) {
   const printSheet = () => {
     // espera que todas as fotografias estejam carregadas antes de abrir a impressão
     const imgs = [...document.querySelectorAll('.s2-print img')];
-    Promise.all(imgs.map((im) => (im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; })))).then(() => window.print());
+    // No computador pede A4 horizontal. No telemóvel não impõe orientação: o Android imprime sempre na
+    // vertical e, com "horizontal" imposto, a ficha saía partida e encolhida (8 folhas em vez de 4).
+    const desktop = window.matchMedia('(min-width: 900px) and (pointer: fine)').matches;
+    Promise.all(imgs.map((im) => (im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; })))).then(() => {
+      let st = null;
+      if (desktop) {
+        st = document.createElement('style');
+        st.textContent = '@page { size: A4 landscape; margin: 0 }';
+        document.head.appendChild(st);
+        document.documentElement.classList.add('fp-land');
+      }
+      const clean = () => { st?.remove(); document.documentElement.classList.remove('fp-land'); window.removeEventListener('afterprint', clean); };
+      window.addEventListener('afterprint', clean);
+      window.print();
+    });
   };
 
   return createPortal(
