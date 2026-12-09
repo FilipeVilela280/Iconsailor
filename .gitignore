@@ -17,3 +17,5 @@ out/
 # Outros
 .DS_Store
 Thumbs.db
+public/brochura/NovaBrochura/
+public/brochura/*.rar
