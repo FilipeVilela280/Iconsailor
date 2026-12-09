@@ -8,7 +8,7 @@ export const BROCHURE = {
   href: '/docs/icon-sailor-brochura-v2.pdf',
   filename: 'Icon-Sailor-Brochura.pdf',
   cover: '/brochura/pagina-01.jpg',
-  meta: 'PDF · 26 páginas · 5,3 MB',
+  meta: 'PDF · Alta qualidade · 13,4 MB',
   count: 26,
   page: (n) => `/brochura/pagina-${String(n).padStart(2, '0')}.jpg`,
 };
