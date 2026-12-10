@@ -25,9 +25,10 @@ export function Hero({ video, image, eyebrow, short, children, bgPosition }) {
 }
 
 /** Imagem com legenda que abre no lightbox */
-export function Figure({ src, alt = '', cap, className = '', style, sizes = '(max-width: 900px) 100vw, 50vw' }) {
+// group: junta imagens num mesmo carrossel do visualizador (data-lb-group)
+export function Figure({ src, alt = '', cap, className = '', style, sizes = '(max-width: 900px) 100vw, 50vw', group }) {
   return (
-    <figure className={`figure reveal ${className}`} style={style} data-lb data-src={src} data-cap={cap || alt}>
+    <figure className={`figure reveal ${className}`} style={style} data-lb data-lb-group={group} data-src={src} data-cap={cap || alt}>
       <Image src={src} alt={alt || cap || ''} fill sizes={sizes} style={{ objectFit: 'cover' }} />
       {cap && <figcaption>{cap}</figcaption>}
     </figure>

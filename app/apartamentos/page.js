@@ -21,10 +21,26 @@ const FEELINGS = [
   ['/img/interiores/t4-jantar.jpg', 'Família', 'Espaços para crescer apenas nove apartamentos exclusivos num lugar com alma.'],
 ];
 
+// Galeria do T4 Duplex: [imagem em /img/interiores, legenda, lugar no mosaico]
+// As que têm lugar (m1–m4) aparecem no mosaico; as restantes só aparecem no carrossel ao clicar.
+// A ordem desta lista é a ordem do carrossel.
+const T4_GALLERY = [
+  ['t4-sala', 'Sala e jantar', 'm4'],
+  ['t4-quarto-2', 'Quarto', 'm3'],
+  ['t4-cozinha', 'Cozinha', 'm2'],
+  ['t4-quarto', 'Suite', 'm1'],
+  ['t4-estar', 'Zona de estar'],
+  ['t4-jantar', 'Sala de jantar'],
+  ['t4-sala-vista', 'Sala com vista'],
+  ['t4-sala-noite', 'Sala ao anoitecer'],
+  ['t4-wc', 'Casa de banho'],
+];
+const MOSAIC_SIZES = { m4: '65vw', m3: '35vw', m2: '40vw', m1: '60vw' };
+
 export default function Apartamentos() {
   return (
     <main>
-      <Hero short video={['momento-sala', 'momento-jantar', 'momento-cozinha', 'momento-ilha', 'momento-quarto', 'momento-banho', 'momento-estar']} eyebrow="Apartamentos">
+      <Hero short video={[ 'momento-jantar', 'momento-cozinha', 'momento-ilha', 'momento-quarto', 'momento-banho', 'momento-estar']} eyebrow="Apartamentos">
         <h1>Interiores <em>que respiram.</em></h1>
       </Hero>
 
@@ -36,7 +52,7 @@ export default function Apartamentos() {
             <p className="lead">Sob a luz da Praia da Barra, os dias ganham um ritmo próprio, embalados pelo oceano e pela tranquilidade da ria. Em cada espaço, uma harmonia silenciosa une o exterior ao conforto privado um estilo de vida feito de despertares calmos e da paz de saber que a pressa do mundo fica sempre à porta.</p>
             
           </div>
-          <Figure className="tall" src="/img/interiores/t2-1-varanda.jpg" cap="Varanda · T2.1" />
+          <Figure className="tall" src="/img/interiores/t4-estar.jpg" cap="Zona de estar · T4 Duplex" />
         </div>
       </section>
 
@@ -61,10 +77,12 @@ export default function Apartamentos() {
 
       <section className="blk">
         <div className="wrap mosaic">
-          <Figure className="m4" src="/img/interiores/t4-sala.jpg" cap="Sala e jantar · T4 Duplex" sizes="65vw" />
-          <Figure className="m3" src="/img/interiores/t2-quarto.jpg" cap="Quarto · T2" sizes="35vw" />
-          <Figure className="m2" src="/img/interiores/t2-1-cozinha-ilha.jpg" cap="Cozinha · T2.1" sizes="40vw" />
-          <Figure className="m1" src="/img/interiores/t4-quarto.jpg" cap="Suite · T4 Duplex" sizes="60vw" />
+          {T4_GALLERY.map(([name, cap, slot]) => slot ? (
+            <Figure key={name} className={slot} group="t4" src={`/img/interiores/${name}.jpg`} cap={cap} sizes={MOSAIC_SIZES[slot]} />
+          ) : (
+            // escondida: só entra no carrossel do visualizador
+            <span key={name} hidden data-lb data-lb-group="t4" data-src={`/img/interiores/${name}.jpg`} data-cap={cap} />
+          ))}
         </div>
       </section>
 

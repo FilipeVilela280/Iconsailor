@@ -16,10 +16,26 @@ const FEATURES = [
   ['varanda', 'Amplas varandas', 'Todas as frações com espaço exterior generoso.'],
 ];
 
+// Galeria de exteriores: [imagem em /img/exterior, legenda, lugar no mosaico]
+// As que têm lugar (m1–m4) aparecem no mosaico; as restantes só aparecem no carrossel ao clicar.
+// A ordem desta lista é a ordem do carrossel.
+const EXT_GALLERY = [
+  ['proj-aerea-bairro', 'Vista aérea', 'm1'],
+  ['proj-fachada-folhas', 'Fachada · Fim de tarde', 'm2'],
+  ['proj-esquina', 'Vista de esquina', 'm3'],
+  ['proj-piscina-aerea', 'T4 Duplex · Piscina privativa', 'm4'],
+  ['proj-fachada-rua', 'Fachada · Vista da rua'],
+  ['proj-cobertura-lounge', 'Cobertura · Lounge'],
+  ['proj-cobertura-solario', 'Cobertura · Solário'],
+  ['proj-terraco-ria', 'Terraço · Vista Ria'],
+  ['proj-aerea-ria', 'Vista aérea · Ria de Aveiro'],
+];
+const MOSAIC_SIZES = { m1: '60vw', m2: '40vw', m3: '35vw', m4: '65vw' };
+
 export default function Projeto() {
   return (
     <main>
-      <Hero short video={['cobertura-terraco', 'fachada-esquina', 'fachada-passeio', 'fachada-varandas', 'cobertura-pergola', 'cobertura-lounge']} eyebrow="Projeto">
+      <Hero short video={[ 'mar-atlantico','Praia_Da_Barra_Lighthouse', 'Ria Aveiro',  'Golden_Hour']} eyebrow="Projeto">
         <h1>Arquitetura <em>com maré.</em></h1>
       </Hero>
 
@@ -31,16 +47,18 @@ export default function Projeto() {
             <p className="lead">Entre a ria e o oceano, a Gafanha da Nazaré revela uma forte ligação à água e à tradição marítima. Uma identidade que inspira a fachada do Icon Sailor, revestida em azulejo porcelânico.</p>
             <p className="lead">Uma grelha em betão de tom travertino repete-se piso a piso, criando varandas profundas, sombra natural e privacidade.</p>
           </div>
-          <Figure className="tall" src="/img/exterior/fachada-principal.jpg" cap="Fachada nascente · Fim de tarde" />
+          <Figure className="tall" src="/img/exterior/proj-fachada-retrato.jpg" cap="Fachada · Vista da rua" />
         </div>
       </section>
 
       <section className="blk" style={{ paddingTop: 0 }}>
         <div className="wrap mosaic">
-          <Figure className="m1" src="/img/exterior/aerea-farol.jpg" cap="Vista aérea · Farol da Barra" sizes="60vw" />
-          <Figure className="m2" src="/img/exterior/ext-esquina.jpg" cap="Esquina" sizes="40vw" />
-          <Figure className="m3" src="/img/exterior/cobertura-terraco.jpg" cap="Terraço · Vista Ria" sizes="35vw" />
-          <Figure className="m4" src="/img/exterior/cobertura-piscina.jpg" cap="T4 Duplex · Piscina privativa" sizes="65vw" />
+          {EXT_GALLERY.map(([name, cap, slot]) => slot ? (
+            <Figure key={name} className={slot} group="exterior" src={`/img/exterior/${name}.jpg`} cap={cap} sizes={MOSAIC_SIZES[slot]} />
+          ) : (
+            // escondida: só entra no carrossel do visualizador
+            <span key={name} hidden data-lb data-lb-group="exterior" data-src={`/img/exterior/${name}.jpg`} data-cap={cap} />
+          ))}
         </div>
       </section>
 
